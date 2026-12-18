@@ -299,7 +299,15 @@ button.tap-feedback,.btn.tap-feedback,.nav-cta.tap-feedback,.back.tap-feedback,.
 .foot-links a:hover,.foot-links a:focus-visible{
  color:#ff5549;text-shadow:0 0 14px #e3261b66;outline:none;
 }
-/* Back to Top uses the same neutral scarlet hover treatment as the social links */
+/* Keep Back to Top as plain text, never a filled button */
+.foot-links a:last-child{
+ color:#d8c7bd;border:0;border-radius:0;background:transparent;
+ box-shadow:none;transform:none;min-height:0;padding:4px 0;
+}
+.foot-links a:last-child:hover,.foot-links a:last-child:focus-visible{
+ color:#ff5549;background:transparent;border:0;box-shadow:none;
+ text-shadow:0 0 14px #e3261b66;transform:none;outline:none;
+}
 @media(max-width:600px){.foot-links{gap:16px}.foot-links a{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.foot-links a{transition:none}}
 </style>
