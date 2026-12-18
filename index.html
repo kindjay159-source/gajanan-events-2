@@ -81,7 +81,7 @@ html{scrollbar-color:var(--red) #080808}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#top"><span>GAJANAN EVENTS</span></a><nav class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#process">How it works</a><a href="#contact">Contact</a></nav><button class="menu" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button></div></header>
+<header><div class="wrap nav"><a class="brand" href="#top"><img class="brand-logo-art" src="assets/gajanan-events-logo.svg" alt="Gajanan Events luxury logo"><span>GAJANAN EVENTS</span></a><nav class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#process">How it works</a><a href="#contact">Contact</a></nav><button class="menu" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button></div></header>
 <main id="top">
 <section class="hero" id="hero"><div class="hero-inner"><div class="hero-top"><div class="hero-roles"><span>EVENT SECURITY</span><span>VOLUNTEERS</span><span>MANAGEMENT</span><span>EXECUTION</span></div><div class="hero-note">We build teams that make every event feel effortless — <strong>from the first arrival to the final goodbye.</strong></div></div><div class="giant-name" id="giant"><span>GAJANAN</span><span>EVENTS</span></div><div class="hero-bottom"><a class="scroll-cue" href="#services">SCROLL TO EXPLORE</a><div class="hero-index"><b>01</b> / 04&nbsp;&nbsp; VADODARA, INDIA</div></div></div></section>
 <div class="marquee"><div class="marquee-track"><span>PEOPLE FIRST <i>✳</i></span><span>BUILT ON TRUST <i>✳</i></span><span>EVENTS THAT MATTER <i>✳</i></span><span>CALM EXECUTION <i>✳</i></span><span>PEOPLE FIRST <i>✳</i></span><span>BUILT ON TRUST <i>✳</i></span><span>EVENTS THAT MATTER <i>✳</i></span><span>CALM EXECUTION <i>✳</i></span></div></div>
@@ -90,7 +90,7 @@ html{scrollbar-color:var(--red) #080808}
 <section class="process" id="process"><div class="wrap"><div class="section-head reveal"><div><div class="section-kicker">03 — THE PROCESS</div><h2 class="section-title">FROM PLAN<br>TO <em>PERFECT.</em></h2></div><p class="section-intro">A simple, personal process. Tell us what you're planning and we'll work out the details together.</p></div><div class="process-grid"><article class="process-card reveal"><div class="number">01</div><h3>Tell us your plan</h3><p>Share your event type, date, location and the support you're looking for.</p></article><article class="process-card reveal delay-1"><div class="number">02</div><h3>Let's connect</h3><p>Our team will reach out to understand your requirements and discuss the next steps.</p></article><article class="process-card reveal delay-2"><div class="number">03</div><h3>Make it happen</h3><p>We'll help bring the right people together so you can focus on the occasion.</p></article></div></div></section>
 <section class="contact" id="contact"><div class="wrap contact-inner reveal"><div class="section-kicker">04 — YOUR EVENT STARTS HERE</div><h2>LET'S MAKE<br>IT HAPPEN.</h2><p>Something special coming up? Tell us what you need. We'll take it from there.</p><button class="btn" onclick="openForm()">START A CONVERSATION ↗</button></div></section>
 </main>
-<footer><div class="wrap"><div class="foot"><div class="foot-brand">GAJANAN EVENTS</div><div class="foot-links"><a href="https://www.instagram.com/gajanan_events_007/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://wa.me/918866331073" target="_blank" rel="noreferrer">WhatsApp ↗</a><a href="#top">Back to top ↑</a></div></div><div class="copyright">© 2026 GAJANAN EVENTS · VADODARA, GUJARAT · BUILT FOR THE MOMENTS THAT MATTER.</div></div></footer>
+<footer><div class="wrap"><div class="foot"><div class="foot-brand"><img class="footer-logo-art" src="assets/gajanan-events-logo.svg" alt="Gajanan Events luxury logo">GAJANAN EVENTS</div><div class="foot-links"><a href="https://www.instagram.com/gajanan_events_007/" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://wa.me/918866331073" target="_blank" rel="noreferrer">WhatsApp ↗</a><a href="#top">Back to top ↑</a></div></div><div class="copyright">© 2026 GAJANAN EVENTS · VADODARA, GUJARAT · BUILT FOR THE MOMENTS THAT MATTER.</div></div></footer>
 <div class="mobile-cta"><button class="btn" onclick="openForm()">ENQUIRE WITH GAJANAN EVENTS ↗</button></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formtitle"><div class="dialog"><button class="close" onclick="closeForm()" aria-label="Close">×</button><div class="section-kicker">LET'S PLAN SOMETHING GREAT</div><h2 id="formtitle">TELL US ABOUT YOUR EVENT.</h2><p>Just a few details and we'll connect with you on WhatsApp.</p><div class="progress"><span class="active"></span><span></span><span></span></div>
 <div class="step-panel active" id="step1"><div class="step-label">01 — YOUR DETAILS</div><label class="field-label" for="name">Your name</label><input class="field" id="name" autocomplete="name" placeholder="Full name"><label class="field-label" for="phone">Your phone / WhatsApp number</label><input class="field" id="phone" inputmode="tel" autocomplete="tel" placeholder="+91 ..."><div class="error" id="err1">Please enter your name and phone number.</div><button class="btn" onclick="next(2)">CONTINUE →</button></div>
@@ -441,6 +441,15 @@ header .nav-cta:hover .nav-cta-icon{transform:translate(2px,-2px);background:lin
 header .nav-cta:active{transform:translateY(0) scale(.97)!important}
 @media(max-width:850px){header .nav-cta{min-width:132px!important;height:42px!important;padding-left:14px!important;gap:12px!important}.nav-cta-icon{width:29px;height:29px}}
 @media(prefers-reduced-motion:reduce){header .nav-cta,header .nav-cta:after,.nav-cta-icon{transition:none!important}}
+</style>
+<style>
+/* Luxury Gajanan Events logo artwork — keep the original wordmarks visible. */
+.brand-logo-art{width:92px;height:58px;object-fit:contain;display:block;flex:none;filter:drop-shadow(0 0 9px #a51b1733)}
+.brand{gap:12px!important}
+.brand span{padding-left:12px!important}
+.footer-logo-art{width:124px;height:64px;object-fit:contain;display:block;flex:none;filter:drop-shadow(0 0 10px #a51b1733)}
+.foot-brand{gap:18px!important}
+@media(max-width:850px){.brand-logo-art{width:76px;height:50px}.brand{gap:8px!important}.brand span{font-size:10px!important;letter-spacing:2px!important}.footer-logo-art{width:112px;height:58px}}
 </style>
 </body></html>
 <style>
