@@ -276,4 +276,47 @@ button.tap-feedback,.btn.tap-feedback,.nav-cta.tap-feedback,.back.tap-feedback,.
 @media(max-width:850px){.foot-links{gap:9px}.foot-links a{padding:10px 12px;font-size:9px}}
 </style>
 
+
+<style>
+/* Unified luxury footer controls — all three stay within the black / scarlet theme */
+.foot-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.foot-links a,
+.foot-links a[href*="instagram"],
+.foot-links a[href*="wa.me"],
+.foot-links a[href="#top"]{
+ position:relative;isolation:isolate;overflow:hidden;
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ min-height:46px;padding:0 19px;
+ color:#f4eeee!important;
+ background:linear-gradient(180deg,#1c1b1b 0%,#0b0b0b 100%)!important;
+ border:1px solid #51403e!important;border-radius:2px;
+ font-size:10px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;
+ text-decoration:none;
+ box-shadow:inset 0 1px 0 #ffffff12,inset 0 -1px 0 #000,0 7px 20px #0008!important;
+ text-shadow:0 1px 2px #000;
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s,background .35s,color .35s!important;
+}
+.foot-links a:before{
+ content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;
+ background:linear-gradient(180deg,#ff6b60,#b71912);
+ box-shadow:0 0 10px #f02b1d70;z-index:-1;
+}
+.foot-links a:after{
+ content:"";position:absolute;inset:1px;border:1px solid #ffffff08;pointer-events:none;
+}
+.foot-links a:hover,
+.foot-links a[href*="instagram"]:hover,
+.foot-links a[href*="wa.me"]:hover,
+.foot-links a[href="#top"]:hover{
+ color:#fff!important;border-color:#e34a40!important;
+ background:linear-gradient(135deg,#291311 0%,#141111 55%,#090909 100%)!important;
+ transform:translateY(-3px);
+ box-shadow:inset 0 1px 0 #ffffff1c,0 11px 28px #e3261b28,0 0 0 1px #e3261b16!important;
+}
+.foot-links a:active{transform:translateY(0) scale(.97)}
+.foot-links a:focus-visible{outline:2px solid #ff5549;outline-offset:4px}
+@media(max-width:600px){.foot-links{gap:8px}.foot-links a{min-height:43px;padding:0 13px;font-size:9px;letter-spacing:1.2px}}
+@media(prefers-reduced-motion:reduce){.foot-links a{transition:none!important}}
+</style>
+
 </body></html>
