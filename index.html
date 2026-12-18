@@ -70,6 +70,14 @@ html{scrollbar-color:var(--red) #080808}
 .delay-1{transition-delay:.22s!important}
 .delay-2{transition-delay:.44s!important}
 
+
+/* Re-run the GAJANAN EVENTS letter animation each time the hero returns on screen. */
+.giant-name .letter{display:inline-block;opacity:0;transform:translateY(85px) rotateX(-35deg);}
+.giant-name.title-replay .letter{animation:giantTitleScrollIn 1.05s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.035s)}
+@keyframes giantTitleScrollIn{0%{opacity:0;transform:translateY(85px) rotateX(-35deg);filter:blur(7px)}70%{opacity:1}100%{opacity:1;transform:translateY(0) rotateX(0);filter:blur(0)}}
+/* Scroll reveals replay on every re-entry, with a slower cinematic pace. */
+.reveal{will-change:opacity,transform}
+@media(prefers-reduced-motion:reduce){.giant-name .letter{opacity:1;transform:none}.giant-name.title-replay .letter{animation:none}}
 </style>
 </head>
 <body>
@@ -97,11 +105,26 @@ function next(n){if(n===2&&(!document.getElementById('name').value.trim()||!docu
 function sendWhatsApp(){const v=id=>document.getElementById(id).value.trim();const rawDate=v('date');const eventDate=rawDate?new Date(rawDate+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'To be confirmed';const message=['*GAJANAN EVENTS*','_Built for the moments that matter._','━━━━━━━━━━━━━━━━━━','*NEW EVENT ENQUIRY*','━━━━━━━━━━━━━━━━━━','','Hello GAJANAN EVENTS team, I would like to discuss event support for my upcoming event.','','*01  CLIENT DETAILS*','Name: '+v('name'),'Phone / WhatsApp: '+v('phone'),'','*02  EVENT REQUIREMENTS*','Service required: '+v('need'),'Event date: '+eventDate,'Venue / city: '+(v('venue')||'To be confirmed'),'Expected guests: '+(v('guests')||'Not specified'),'','*03  ADDITIONAL DETAILS*',v('notes')||'No additional details shared.','','━━━━━━━━━━━━━━━━━━','Please connect with me to discuss the next steps.','','_Enquiry sent via the official GAJANAN EVENTS website._','_Vadodara, Gujarat_'].join('\n');window.open('https://wa.me/918866331073?text='+encodeURIComponent(message),'_blank','noopener')}
 modal.addEventListener('click',e=>{if(e.target===modal)closeForm()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeForm()});
-const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
- if(e.isIntersecting){e.target.classList.add('show')}
- else{e.target.classList.remove('show')}
+const replayObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add('show')}
+ else{entry.target.classList.remove('show')}
 }),{threshold:.16});
-document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+document.querySelectorAll('.reveal').forEach(el=>replayObserver.observe(el));
+
+// Replay the main GAJANAN EVENTS title animation whenever the hero scrolls back into view.
+const heroTitle=document.querySelector('.giant-name');
+if(heroTitle){
+ const titleObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   heroTitle.classList.remove('title-replay');
+   void heroTitle.offsetWidth;
+   heroTitle.classList.add('title-replay');
+  }else{
+   heroTitle.classList.remove('title-replay');
+  }
+ }),{threshold:.28});
+ titleObserver.observe(heroTitle);
+}
 document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('mobile-open')));
 const hero=document.getElementById('hero'),giant=document.getElementById('giant');
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');const x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;giant.style.transform='translate(calc(-50% + '+(x*15)+'px),calc(-50% + '+(y*10)+'px))'});
