@@ -262,4 +262,18 @@ button.tap-feedback,.btn.tap-feedback,.nav-cta.tap-feedback,.back.tap-feedback,.
 @media(prefers-reduced-motion:reduce){.foot-links a{transition:none}}
 </style>
 
+<style>
+/* Distinct branded footer shortcuts */
+.foot-links{align-items:center;gap:12px}
+.foot-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 15px;border:1px solid #ffffff24;border-radius:3px;font-weight:700;letter-spacing:1.2px;transition:transform .3s,box-shadow .3s,border-color .3s,background .3s,color .3s}
+.foot-links a:hover{transform:translateY(-3px)}
+.foot-links a[href*="instagram"]{color:#fff;border-color:#d94c82;background:linear-gradient(115deg,#833ab4 0%,#c13584 45%,#f77737 100%);box-shadow:0 5px 18px #c1358430}
+.foot-links a[href*="instagram"]:hover{box-shadow:0 9px 24px #c1358460}
+.foot-links a[href*="wa.me"]{color:#baffd0;border-color:#25d36688;background:linear-gradient(145deg,#123c27,#092216);box-shadow:0 5px 18px #25d36618}
+.foot-links a[href*="wa.me"]:hover{color:#fff;border-color:#25d366;background:linear-gradient(145deg,#176b3c,#0b3a23);box-shadow:0 9px 24px #25d36635}
+.foot-links a[href="#top"]{color:#ff8278;border-color:#f02b1d88;background:linear-gradient(145deg,#35110e,#170908);box-shadow:0 5px 18px #f02b1d18}
+.foot-links a[href="#top"]:hover{color:#fff;border-color:#ff5144;background:linear-gradient(145deg,#681a14,#280c09);box-shadow:0 9px 24px #f02b1d35}
+@media(max-width:850px){.foot-links{gap:9px}.foot-links a{padding:10px 12px;font-size:9px}}
+</style>
+
 </body></html>
