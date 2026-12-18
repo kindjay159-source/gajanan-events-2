@@ -87,7 +87,7 @@ let ticking=false;window.addEventListener('scroll',()=>{if(!ticking){window.requ
 const progress=document.createElement('div');progress.id='scroll-progress';document.body.appendChild(progress);
 const splitLetters=(node)=>{const raw=node.textContent;node.textContent='';[...raw].forEach((ch,i)=>{const s=document.createElement('span');s.className='letter';s.style.setProperty('--i',i);s.textContent=ch===' '?'\\u00a0':ch;node.appendChild(s)})};
 document.querySelectorAll('.giant-name span').forEach(splitLetters);
-document.querySelectorAll('.section-title').forEach(h=>{const html=h.innerHTML;h.innerHTML=html.replace(/([A-Za-z][A-Za-z'’.-]*)/g,'<span class="word"><span class="word-inner">$1</span></span>')});
+document.querySelectorAll('.section-title').forEach(h=>{const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(node=>{const parts=node.textContent.split(/(\\s+)/);const frag=document.createDocumentFragment();parts.forEach(part=>{if(!part)return;if(/^\\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return}const outer=document.createElement('span'),inner=document.createElement('span');outer.className='word';inner.className='word-inner';inner.textContent=part;outer.appendChild(inner);frag.appendChild(outer)});node.parentNode.replaceChild(frag,node)})});
 const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer=window.matchMedia('(pointer:fine)').matches;
 if(finePointer&&!motionQuery.matches){
