@@ -83,7 +83,10 @@ html{scrollbar-color:var(--red) #080808}
 <body>
 <header><div class="wrap nav"><a class="brand" href="#top"><img class="brand-logo-art" src="assets/gajanan-events-logo.svg?v=5" alt="Gajanan Events luxury logo"><span>GAJANAN EVENTS</span></a><nav class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#process">How it works</a><a href="#contact">Contact</a></nav><button class="menu" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button></div></header>
 <main id="top">
-<section class="hero" id="hero"><div class="hero-inner"><div class="hero-top"><div class="hero-roles"><span>EVENT SECURITY</span><span>VOLUNTEERS</span><span>MANAGEMENT</span><span>EXECUTION</span></div><div class="hero-note">We build teams that make every event feel effortless — <strong>from the first arrival to the final goodbye.</strong></div></div><div class="hero-car-wrap" aria-hidden="true"><img class="hero-car" src="assets/hero-luxury-car.svg?v=1" alt=""></div><div class="giant-name" id="giant"><span>GAJANAN</span><span>EVENTS</span></div><div class="hero-bottom"><a class="scroll-cue" href="#services">SCROLL TO EXPLORE</a><div class="hero-index"><b>01</b> / 04&nbsp;&nbsp; VADODARA, INDIA</div></div></div></section>
+<section class="hero" id="hero"><div class="hero-inner"><div class="hero-top"><div class="hero-roles"><span>EVENT SECURITY</span><span>VOLUNTEERS</span><span>MANAGEMENT</span><span>EXECUTION</span></div><div class="hero-note">We build teams that make every event feel effortless — <strong>from the first arrival to the final goodbye.</strong></div></div><div class="party-popper-stage" aria-hidden="true">
+  <div class="party-popper popper-left"><i></i><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="party-popper popper-right"><i></i><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div><div class="giant-name" id="giant"><span>GAJANAN</span><span>EVENTS</span></div><div class="hero-bottom"><a class="scroll-cue" href="#services">SCROLL TO EXPLORE</a><div class="hero-index"><b>01</b> / 04&nbsp;&nbsp; VADODARA, INDIA</div></div></div></section>
 <div class="marquee"><div class="marquee-track"><span>PEOPLE FIRST <i>✳</i></span><span>BUILT ON TRUST <i>✳</i></span><span>EVENTS THAT MATTER <i>✳</i></span><span>CALM EXECUTION <i>✳</i></span><span>PEOPLE FIRST <i>✳</i></span><span>BUILT ON TRUST <i>✳</i></span><span>EVENTS THAT MATTER <i>✳</i></span><span>CALM EXECUTION <i>✳</i></span></div></div>
 <section class="services" id="services"><div class="wrap"><div class="section-head reveal"><div><div class="section-kicker">01 — WHAT WE DO</div><h2 class="section-title">THE RIGHT<br>PEOPLE. <em>EVERY</em><br>DETAIL.</h2></div><p class="section-intro">From guest safety to seamless coordination, our team brings the people, planning and on-ground support your event needs.</p></div><div class="service-grid"><article class="service reveal"><div class="service-top"><span>01 / SAFETY</span><span>✳</span></div><div class="service-icon">✳</div><h3>Event Security</h3><p>Professional event security, entry management and crowd guidance to help keep your guests and venue safe.</p><div class="service-arrow">↗</div></article><article class="service reveal delay-1"><div class="service-top"><span>02 / PEOPLE</span><span>✳</span></div><div class="service-icon">✧</div><h3>Event Volunteers</h3><p>Friendly, organised people for welcoming guests, registrations, backstage assistance and event-day support.</p><div class="service-arrow">↗</div></article><article class="service reveal delay-2"><div class="service-top"><span>03 / EXECUTION</span><span>✳</span></div><div class="service-icon">◈</div><h3>Event Management</h3><p>Thoughtful planning, schedules, vendor coordination and venue operations to keep every moving part in sync.</p><div class="service-arrow">↗</div></article></div></div></section>
 <section class="manifesto" id="about"><div class="wrap manifesto-grid"><div class="manifesto-art reveal" aria-label="Gajanan Events logo animation"><span class="orbit-dot"></span><div class="logo-assembly"><img class="logo-part logo-emblem" src="assets/gajanan-events-logo.svg?v=5" alt=""><img class="logo-part logo-wordmark" src="assets/gajanan-events-logo.svg?v=5" alt=""><img class="logo-part logo-events" src="assets/gajanan-events-logo.svg?v=5" alt=""><img class="logo-part logo-tagline" src="assets/gajanan-events-logo.svg?v=5" alt=""></div></div><div class="manifesto-copy reveal"><div class="section-kicker">02 — OUR APPROACH</div><h2 class="section-title">BEHIND THE<br>MOMENT IS A<br><em>TEAM.</em></h2><p>We're GAJANAN EVENTS, an event support team based in Vadodara. We believe the best events feel effortless to guests because a dependable team is taking care of the details behind the scenes.</p><p>Whether you need security, volunteers or complete event management support, we listen first, plan carefully and show up ready to help.</p><div class="ticks"><span>Clear communication</span><span>Dependable people</span><span>Thoughtful planning</span><span>On-ground support</span></div></div></div></section>
@@ -486,21 +489,26 @@ header .nav-cta:active{transform:translateY(0) scale(.97)!important}
 </style>
 
 <style>
-/* One-time drive-by: enters, pauses above the wordmark, then exits. Replays only on page reload. */
-.hero-car-wrap{position:absolute;z-index:3;left:50%;top:25%;width:min(48vw,590px);height:auto;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 16px 24px #000b)}
-.hero-car{display:block;width:100%;height:auto;opacity:0;transform:translate3d(115vw,-35px,0) scale(.82);transform-origin:center;animation:hero-car-driveby 5.2s cubic-bezier(.65,0,.35,1) .25s both}
-.hero-car-wrap:after{content:"";position:absolute;left:14%;right:14%;bottom:4%;height:12px;border-radius:50%;background:#e3261b55;filter:blur(18px);opacity:0;animation:car-ground-glow 1s ease 1.9s both}
-@keyframes hero-car-driveby{
-  0%{opacity:0;transform:translate3d(115vw,-35px,0) scale(.82)}
-  12%{opacity:1}
-  38%{opacity:1;transform:translate3d(0,0,0) scale(1)}
-  55%{opacity:1;transform:translate3d(0,0,0) scale(1)}
-  100%{opacity:0;transform:translate3d(-125vw,12px,0) scale(.9)}
-}
-@keyframes car-ground-glow{0%,100%{opacity:0}35%,75%{opacity:.7}}
-.giant-name{z-index:2}
-@media(max-width:850px){.hero-car-wrap{top:31%;width:min(78vw,430px)}.hero-car{animation-duration:4.8s}.giant-name{top:55%}}
-@media(prefers-reduced-motion:reduce){.hero-car{opacity:0;animation:none}.hero-car-wrap:after{display:none}}
+/* Festive one-time party poppers on page load; no scroll replay */
+.party-popper-stage{position:absolute;z-index:3;inset:0;pointer-events:none;overflow:hidden}
+.party-popper{position:absolute;top:44%;width:70px;height:70px;opacity:0;filter:drop-shadow(0 8px 12px #0008);animation:popper-show .65s ease-out .25s both}
+.popper-left{left:7%;transform:rotate(-42deg)}
+.popper-right{right:7%;transform:scaleX(-1) rotate(-42deg);animation-delay:.42s}
+.party-popper i{position:absolute;left:24px;top:25px;width:26px;height:55px;border-radius:5px 5px 12px 12px;background:linear-gradient(90deg,#8e1712,#f04438 48%,#7c100d);border:1px solid #ff8a65;transform:rotate(45deg)}
+.party-popper i:after{content:"";position:absolute;inset:5px 7px;border:1px solid #ffd36b;border-radius:3px}
+.party-popper span{position:absolute;left:48px;top:25px;width:9px;height:14px;border-radius:2px;background:#f5c34b;opacity:0;animation:confetti-burst 2.1s cubic-bezier(.12,.65,.3,1) .65s both}
+.party-popper span:nth-of-type(2){--x:55px;--y:-70px;--r:35deg;background:#f04438;animation-delay:.68s}
+.party-popper span:nth-of-type(3){--x:85px;--y:-38px;--r:-25deg;background:#f5c34b;animation-delay:.72s}
+.party-popper span:nth-of-type(4){--x:105px;--y:5px;--r:70deg;background:#f5f0e8;animation-delay:.76s}
+.party-popper span:nth-of-type(5){--x:75px;--y:45px;--r:-50deg;background:#e94f9b;animation-delay:.8s}
+.party-popper span:nth-of-type(6){--x:25px;--y:-95px;--r:80deg;background:#f5c34b;animation-delay:.84s}
+.party-popper span:nth-of-type(7){--x:125px;--y:-75px;--r:-65deg;background:#35c6a2;animation-delay:.88s}
+.party-popper span:nth-of-type(8){--x:135px;--y:42px;--r:25deg;background:#f04438;animation-delay:.92s}
+.party-popper span:nth-of-type(9){--x:10px;--y:38px;--r:95deg;background:#35c6a2;animation-delay:.96s}
+@keyframes popper-show{0%{opacity:0;scale:.65}100%{opacity:1;scale:1}}
+@keyframes confetti-burst{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.4)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--x,45px),var(--y,-55px)) rotate(var(--r,45deg)) scale(.8)}}
+@media(max-width:850px){.party-popper{top:48%;scale:.72}.popper-left{left:0}.popper-right{right:0}}
+@media(prefers-reduced-motion:reduce){.party-popper-stage{display:none}}
 </style>
 </body></html>
 <style>
