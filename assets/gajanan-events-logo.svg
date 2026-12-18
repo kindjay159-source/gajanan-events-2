@@ -1,30 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 270" role="img" aria-labelledby="t d">
-<title id="t">Gajanan Events</title><desc id="d">A clear, symmetrical golden Lord Ganesha face with a graceful trunk, red tilak, and Gajanan Events wordmark.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" role="img" aria-labelledby="title desc">
+<title id="title">Lord Ganesha — Gajanan Events</title>
+<desc id="desc">A clearly recognizable golden elephant-headed Lord Ganesha with broad ears, crown, eyes, two tusks and a long curved trunk, above the Gajanan Events wordmark.</desc>
 <defs>
-<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2cf"/><stop offset=".42" stop-color="#d3a15d"/><stop offset="1" stop-color="#875022"/></linearGradient>
-<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff594d"/><stop offset="1" stop-color="#8f090d"/></linearGradient>
-<filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4d4"/><stop offset=".38" stop-color="#e0b36d"/><stop offset=".72" stop-color="#b77a36"/><stop offset="1" stop-color="#75421f"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6153"/><stop offset="1" stop-color="#8c080d"/></linearGradient>
+ <filter id="shine" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<circle cx="310" cy="91" r="73" fill="none" stroke="url(#red)" stroke-width="2.2" opacity=".9"/>
-<path d="M259 115a64 64 0 0 1 102-47" fill="none" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round"/>
-<!-- Symmetrical elephant ears and head -->
-<g fill="#100b08" stroke="url(#gold)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M286 69C270 55 250 57 241 72c-8 13-5 34 8 46 10 9 23 9 36 1l12-12"/>
-<path d="M334 69c16-14 36-12 45 3 8 13 5 34-8 46-10 9-23 9-36 1l-12-12"/>
-<path d="M278 66c8-13 19-20 32-20s24 7 32 20c8 14 8 35 1 49-7 13-20 20-33 20s-26-7-33-20c-7-14-7-35 1-49z"/>
-</g>
-<!-- Crown and sacred tilak -->
-<path d="M291 43l8-17 11 12 11-12 8 17M292 48h36" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M310 57l-7 13 7 10 7-10z" fill="url(#red)" filter="url(#glow)"/>
-<!-- Eyes, tusks and the distinctive curling trunk -->
-<path d="M280 91q10-8 19 0M321 91q10-8 19 0" fill="none" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M281 106q-1 14 10 19M339 106q1 14-10 19" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
-<path d="M310 91c-2 17-4 30 2 40 5 10 17 11 23 3 5-7 1-16-7-17-6-1-10 3-9 8" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
-<path d="M310 128c-7 10-16 13-24 9" fill="none" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M247 95c-8 10-11 22-8 33M373 95c8 10 11 22 8 33" fill="none" stroke="url(#red)" stroke-width="2.5" filter="url(#glow)" stroke-linecap="round"/>
-<path d="M416 57l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f4c27c" filter="url(#glow)"/>
-<text x="310" y="207" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="54" letter-spacing="9">GAJANAN</text>
-<path d="M120 224h120m260 0h-120" stroke="url(#red)" stroke-width="1.5"/>
-<text x="310" y="233" text-anchor="middle" fill="#d94a3d" font-family="Georgia,serif" font-size="19" letter-spacing="12">EVENTS</text>
-<text x="310" y="258" text-anchor="middle" fill="#e4d6c2" font-family="Arial,sans-serif" font-size="9" letter-spacing="5">DREAM • PLAN • CELEBRATE</text>
+<!-- Halo -->
+<circle cx="310" cy="91" r="82" fill="none" stroke="url(#red)" stroke-width="2.5"/>
+<circle cx="310" cy="91" r="75" fill="none" stroke="#d7aa68" stroke-opacity=".45" stroke-width="1"/>
+<!-- Broad, unmistakable elephant ears -->
+<path d="M270 72C242 43 211 54 205 82c-6 27 12 58 39 65 17 4 33-5 46-24l-8-42z" fill="url(#gold)" stroke="#ffe6b4" stroke-width="3"/>
+<path d="M350 72c28-29 59-18 65 10 6 27-12 58-39 65-17 4-33-5-46-24l8-42z" fill="url(#gold)" stroke="#ffe6b4" stroke-width="3"/>
+<path d="M226 88q13-17 31-3q12 10 16 31M394 88q-13-17-31-3q-12 10-16 31" fill="none" stroke="#9c642e" stroke-width="3" opacity=".8"/>
+<!-- Crown -->
+<path d="M278 57l8-24 15 15 9-25 9 25 15-15 8 24z" fill="url(#gold)" stroke="#ffe6b4" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M284 60h52" stroke="url(#red)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="310" cy="42" r="4" fill="#fff0c6"/>
+<!-- Face silhouette -->
+<path d="M267 76c0-27 18-42 43-42s43 15 43 42v41c0 28-19 46-43 46s-43-18-43-46z" fill="url(#gold)" stroke="#fff0cf" stroke-width="3"/>
+<!-- Tilak -->
+<path d="M310 59l-9 17 9 12 9-12z" fill="url(#red)" filter="url(#shine)"/>
+<path d="M310 61v19" stroke="#fff0d0" stroke-width="2" stroke-linecap="round"/>
+<!-- Eyes -->
+<path d="M279 100q11-9 22 0M319 100q11-9 22 0" fill="none" stroke="#3a2116" stroke-width="4" stroke-linecap="round"/>
+<circle cx="294" cy="102" r="2.5" fill="#3a2116"/><circle cx="326" cy="102" r="2.5" fill="#3a2116"/>
+<!-- Tusks -->
+<path d="M279 119l-7 13q11 4 17-7M341 119l7 13q-11 4-17-7" fill="#fff0d0" stroke="#9b642f" stroke-width="1.8" stroke-linejoin="round"/>
+<!-- Long central trunk, curling clearly to viewer's left -->
+<path d="M310 105c-1 18-3 34-1 49 2 17 14 25 27 20 12-5 13-19 4-26-7-5-16-2-17 5" fill="none" stroke="#8d572b" stroke-width="16" stroke-linecap="round"/>
+<path d="M310 105c-1 18-3 34-1 49 2 17 14 25 27 20 12-5 13-19 4-26-7-5-16-2-17 5" fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round"/>
+<path d="M310 110c-1 16-2 29 0 42" fill="none" stroke="#fff1d1" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+<!-- Red accents -->
+<path d="M213 112q-10 18-3 33M407 112q10 18 3 33" fill="none" stroke="url(#red)" stroke-width="3" stroke-linecap="round" filter="url(#shine)"/>
+<path d="M426 51l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#f4c27c" filter="url(#shine)"/>
+<!-- Wordmark -->
+<text x="310" y="222" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="55" letter-spacing="9">GAJANAN</text>
+<path d="M105 241h135m275 0H380" stroke="url(#red)" stroke-width="1.6"/>
+<text x="310" y="253" text-anchor="middle" fill="#e7b66f" font-family="Georgia,serif" font-size="21" letter-spacing="12">EVENTS</text>
+<text x="310" y="281" text-anchor="middle" fill="#e4d6c2" font-family="Arial,sans-serif" font-size="10" letter-spacing="5">DREAM • PLAN • CELEBRATE</text>
 </svg>
