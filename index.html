@@ -228,4 +228,38 @@ button.tap-feedback,.btn.tap-feedback,.nav-cta.tap-feedback,.back.tap-feedback,.
 @media(prefers-reduced-motion:reduce){.btn,.nav-cta,.back,.close{transition:none!important}}
 </style>
 
+
+<style>
+/* Footer social links: match the GAJANAN black-and-red visual theme */
+.foot-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.foot-links a{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:42px;padding:0 17px;
+ color:#dedede;background:linear-gradient(145deg,#171717,#0b0b0b);
+ border:1px solid #37302f;border-radius:2px;
+ text-decoration:none;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+ box-shadow:inset 0 1px 0 #ffffff0b,0 5px 16px #0005;
+ transition:color .3s,border-color .3s,background .3s,transform .3s,box-shadow .3s;
+}
+.foot-links a:hover{
+ color:#fff;border-color:#e3261b;
+ background:linear-gradient(145deg,#29110f,#111);
+ transform:translateY(-3px);
+ box-shadow:inset 0 1px 0 #ffffff14,0 8px 22px #e3261b26;
+}
+.foot-links a:active{transform:translateY(0) scale(.97)}
+.foot-links a:last-child{
+ color:#fff;border-color:#9f241d;
+ background:linear-gradient(145deg,#e3261b,#a91510);
+ box-shadow:inset 0 1px 0 #ffffff40,inset 0 -2px 0 #650b0866,0 6px 18px #e3261b22;
+}
+.foot-links a:last-child:hover{
+ background:linear-gradient(145deg,#ff493b,#c51c14);
+ border-color:#ff766b;box-shadow:0 9px 24px #e3261b40;
+}
+.foot-links a:focus-visible{outline:2px solid #ff493b;outline-offset:4px}
+@media(max-width:600px){.foot-links{gap:9px}.foot-links a{min-height:40px;padding:0 13px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.foot-links a{transition:none}}
+</style>
+
 </body></html>
