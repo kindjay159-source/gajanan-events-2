@@ -1,41 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" role="img" aria-labelledby="title desc">
-<title id="title">Gajanan Events</title><desc id="desc">Original gold and red circular luxury emblem with carefully drawn line-art Lord Ganesha face and gold wordmark.</desc>
+<title id="title">Gajanan Events</title>
+<desc id="desc">Gold line-art Ganesha face inside a red circular halo, above the gold Gajanan Events wordmark.</desc>
 <defs>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c5"/><stop offset=".45" stop-color="#c89a56"/><stop offset="1" stop-color="#8d5426"/></linearGradient>
- <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5548"/><stop offset="1" stop-color="#8f090d"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c5"/><stop offset=".46" stop-color="#d3a45f"/><stop offset="1" stop-color="#95602e"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6557"/><stop offset="1" stop-color="#8d1116"/></linearGradient>
+ <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<!-- Keep the selected design's red circular halo and gold/red palette -->
-<circle cx="310" cy="91" r="78" fill="none" stroke="url(#red)" stroke-width="2.4" opacity=".95"/>
-<path d="M250 120a66 66 0 0 1 117-67" fill="none" stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round"/>
-<!-- Ganesha crown: clean, deliberate linework -->
+<!-- Fine circular halo and ornamental side arcs -->
+<circle cx="310" cy="91" r="82" fill="none" stroke="url(#red)" stroke-width="2.5"/>
+<circle cx="310" cy="91" r="75" fill="none" stroke="#c99a5b" stroke-width=".8" stroke-dasharray="1.5 5" opacity=".8"/>
+<path d="M247 130a78 78 0 0 1 126-78M373 130a78 78 0 0 0-126-78" fill="none" stroke="url(#gold)" stroke-width="1.6" opacity=".8"/>
+<!-- Crown: three deliberate, balanced tiers -->
 <g fill="none" stroke="url(#gold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
- <path d="M282 55l8-23 20 17 20-17 8 23"/>
- <path d="M289 58h42M296 47h28"/>
- <path d="M310 32v-9"/>
- <!-- broad ears, individually outlined -->
- <path d="M281 72c-15-14-34-17-45-5-12 13-8 39 8 51 11 8 25 5 39-7"/>
- <path d="M339 72c15-14 34-17 45-5 12 13 8 39-8 51-11 8-25 5-39-7"/>
- <path d="M247 80q13-9 27 8M373 80q-13-9-27 8"/>
- <!-- rounded head contour -->
- <path d="M277 70c6-17 18-26 33-26s27 9 33 26c7 19 5 43-5 57-7 10-17 15-28 15s-21-5-28-15c-10-14-12-38-5-57z"/>
- <!-- brows and eyes -->
- <path d="M281 91q12-9 23 0M316 91q12-9 23 0"/>
- <path d="M285 98q8 7 16 0M319 98q8 7 16 0"/>
- <!-- sacred tilak -->
- <path d="M310 59l-7 13 7 9 7-9z" fill="url(#red)" stroke="url(#red)" filter="url(#glow)"/>
- <!-- tusks -->
- <path d="M282 111l-5 13q10 2 15-7M338 111l5 13q-10 2-15-7"/>
- <!-- long central trunk with a clearly defined curl -->
- <path d="M310 104c-1 13-3 26-1 39 2 16 12 23 24 19 11-4 13-16 6-23-6-6-15-4-17 3"/>
- <path d="M310 110c-1 12-2 24 0 34" stroke="#fff0c5" stroke-width="1.7" opacity=".75"/>
+ <path d="M310 20c-8 12-18 18-29 23 10 1 20 5 29 12 9-7 19-11 29-12-11-5-21-11-29-23z"/>
+ <path d="M275 56q35-25 70 0M267 65q43-24 86 0M281 69q29-14 58 0"/>
+ <path d="M310 18v-7"/>
+ <!-- broad, elegant ears with curled inner contours -->
+ <path d="M276 77c-20-20-43-26-58-16-16 11-13 34 2 49 13 13 31 17 52 8"/>
+ <path d="M344 77c20-20 43-26 58-16 16 11 13 34-2 49-13 13-31 17-52 8"/>
+ <path d="M224 74c13-7 27-3 38 10-12-1-20 5-23 16M396 74c-13-7-27-3-38 10 12-1 20 5 23 16"/>
+ <!-- face silhouette, soft cheeks and jaw -->
+ <path d="M276 77c5-20 18-31 34-31s29 11 34 31c6 21 3 47-8 62-7 10-16 15-26 15s-19-5-26-15c-11-15-14-41-8-62z"/>
+ <!-- brows and calm, almond-shaped eyes -->
+ <path d="M277 91q15-12 29 0M314 91q14-12 29 0"/>
+ <path d="M282 101q10-9 20 0q-10 10-20 0zM318 101q10-9 20 0q-10 10-20 0z"/>
+ <path d="M292 101h0M328 101h0" stroke-width="5"/>
+ <!-- tusks, clearly separate from the trunk -->
+ <path d="M282 119q-4 12-12 15q13 4 20-8M338 119q4 12 12 15q-13 4-20-8"/>
+ <!-- trunk: broad central bridge, flowing down and curling to one side -->
+ <path d="M303 108c0 15 1 27 7 38 7 13 19 20 31 16 10-3 14-13 9-21-4-7-13-8-19-3"/>
+ <path d="M315 111c0 13 4 23 12 31" stroke-width="2.2" opacity=".8"/>
+ <!-- forehead and cheek accents -->
+ <path d="M264 113q5 18 18 26M356 113q-5 18-18 26" stroke-width="2.2" opacity=".75"/>
 </g>
-<!-- red flourishes and gold glint from the selected artwork -->
-<path d="M246 96c-12 12-17 28-14 43M374 96c12 12 17 28 14 43" fill="none" stroke="url(#red)" stroke-width="3" filter="url(#glow)" stroke-linecap="round"/>
-<path d="M416 57l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f4c27c" filter="url(#glow)"/>
-<!-- Preserve the original gold wordmark, red divider and tagline -->
-<text x="310" y="222" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="54" letter-spacing="9">GAJANAN</text>
-<path d="M120 241h120m260 0H380" stroke="url(#red)" stroke-width="1.5"/>
-<text x="310" y="253" text-anchor="middle" fill="#d94a3d" font-family="Georgia,serif" font-size="20" letter-spacing="12">EVENTS</text>
-<text x="310" y="281" text-anchor="middle" fill="#e4d6c2" font-family="Arial,sans-serif" font-size="9" letter-spacing="5">DREAM • PLAN • CELEBRATE</text>
+<!-- sacred red tilak -->
+<path d="M310 64l-8 13 8 11 8-11z" fill="url(#red)" stroke="#f15a4d" stroke-width="1.2" filter="url(#softGlow)"/>
+<path d="M310 59v-8" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round"/>
+<!-- Red halo accents -->
+<path d="M232 117q-9 13-7 28M388 117q9 13 7 28" fill="none" stroke="url(#red)" stroke-width="2.8" stroke-linecap="round" filter="url(#softGlow)"/>
+<path d="M310 174l-5 7 5 7 5-7z" fill="url(#gold)"/>
+<!-- Original wordmark and divider -->
+<text x="310" y="226" text-anchor="middle" fill="url(#gold)" font-family="Georgia,serif" font-size="53" letter-spacing="8">GAJANAN</text>
+<path d="M104 245h140m232 0h40" stroke="url(#red)" stroke-width="1.5"/>
+<text x="310" y="258" text-anchor="middle" fill="#d94a3d" font-family="Georgia,serif" font-size="20" letter-spacing="12">EVENTS</text>
+<text x="310" y="286" text-anchor="middle" fill="#e4d6c2" font-family="Arial,sans-serif" font-size="9.5" letter-spacing="4.5">DREAM • PLAN • CELEBRATE</text>
 </svg>
