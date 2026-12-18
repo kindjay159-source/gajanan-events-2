@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Luxury sports car silhouette">
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#6a2923"/><stop offset=".35" stop-color="#1b1717"/><stop offset=".72" stop-color="#080909"/><stop offset="1" stop-color="#3b1714"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7b4c2a"/><stop offset=".5" stop-color="#f0c47e"/><stop offset="1" stop-color="#8b4c2b"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8c7770"/><stop offset="1" stop-color="#17191c"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="454" cy="251" rx="350" ry="18" fill="#000" opacity=".55"/>
+<path d="M106 204l18-37q12-24 49-34l116-27 92-65q19-14 48-14h124q37 0 66 23l78 63 93 22q37 8 49 38l13 31-8 32H94z" fill="url(#body)" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M314 103l98-65q13-9 34-9h115q26 0 47 17l70 57z" fill="url(#glass)" stroke="#b78a59" stroke-width="3"/>
+<path d="M445 31l-4 72M576 42l61 61" fill="none" stroke="#d7b27c" stroke-width="2" opacity=".65"/>
+<path d="M123 169l165-30 98-5h255l150 25" fill="none" stroke="#f0c47e" stroke-width="2" opacity=".55"/>
+<path d="M115 190l70-8-15 21-62 5zM772 174l55 9 17 19-65-4z" fill="#f5d5a0" filter="url(#glow)"/>
+<path d="M116 214h680" stroke="#d7a66b" stroke-width="3" opacity=".65"/>
+<path d="M257 141l-30 54M682 140l37 55" stroke="#b48a5c" stroke-width="3" opacity=".5"/>
+<path d="M380 117h133" stroke="#f1d2a1" stroke-width="2" opacity=".55"/>
+<g>
+ <circle cx="267" cy="218" r="59" fill="#080909" stroke="url(#gold)" stroke-width="5"/>
+ <circle cx="267" cy="218" r="37" fill="#17191a" stroke="#9e7954" stroke-width="4"/>
+ <circle cx="267" cy="218" r="12" fill="#b38a5b"/>
+ <path d="M267 181v74M230 218h74M241 192l52 52M293 192l-52 52" stroke="#b38a5b" stroke-width="4"/>
+ <circle cx="690" cy="218" r="59" fill="#080909" stroke="url(#gold)" stroke-width="5"/>
+ <circle cx="690" cy="218" r="37" fill="#17191a" stroke="#9e7954" stroke-width="4"/>
+ <circle cx="690" cy="218" r="12" fill="#b38a5b"/>
+ <path d="M690 181v74M653 218h74M664 192l52 52M716 192l-52 52" stroke="#b38a5b" stroke-width="4"/>
+</g>
+<path d="M145 235h-40M817 235h-42" stroke="#f02b1d" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+</svg>
