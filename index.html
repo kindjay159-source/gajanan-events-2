@@ -81,7 +81,7 @@ html{scrollbar-color:var(--red) #080808}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#top"><span>GAJANAN EVENTS</span></a><nav class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#process">How it works</a><a href="#contact">Contact</a></nav><button class="nav-cta" onclick="openForm()">Let's talk ↗</button><button class="menu" aria-label="Open menu" onclick="document.querySelector('.links').classList.toggle('mobile-open')">☰</button></div></header>
+<header><div class="wrap nav"><a class="brand" href="#top"><span>GAJANAN EVENTS</span></a><nav class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#process">How it works</a><a href="#contact">Contact</a></nav><button class="nav-cta" onclick="openForm()">Let's talk ↗</button><button class="menu" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()"><span></span><span></span><span></span></button></div></header>
 <main id="top">
 <section class="hero" id="hero"><div class="hero-inner"><div class="hero-top"><div class="hero-roles"><span>EVENT SECURITY</span><span>VOLUNTEERS</span><span>MANAGEMENT</span><span>EXECUTION</span></div><div class="hero-note">We build teams that make every event feel effortless — <strong>from the first arrival to the final goodbye.</strong></div></div><div class="giant-name" id="giant"><span>GAJANAN</span><span>EVENTS</span></div><div class="hero-bottom"><a class="scroll-cue" href="#services">SCROLL TO EXPLORE</a><div class="hero-index"><b>01</b> / 04&nbsp;&nbsp; VADODARA, INDIA</div></div></div></section>
 <div class="marquee"><div class="marquee-track"><span>PEOPLE FIRST <i>✳</i></span><span>BUILT ON TRUST <i>✳</i></span><span>EVENTS THAT MATTER <i>✳</i></span><span>CALM EXECUTION <i>✳</i></span><span>PEOPLE FIRST <i>✳</i></span><span>BUILT ON TRUST <i>✳</i></span><span>EVENTS THAT MATTER <i>✳</i></span><span>CALM EXECUTION <i>✳</i></span></div></div>
@@ -99,6 +99,7 @@ html{scrollbar-color:var(--red) #080808}
 <script>
 
 const modal=document.getElementById('modal');
+function toggleMenu(){const links=document.querySelector('.links'),button=document.querySelector('.menu'),isOpen=links.classList.toggle('mobile-open');button.classList.toggle('is-open',isOpen);button.setAttribute('aria-expanded',String(isOpen));button.setAttribute('aria-label',isOpen?'Close menu':'Open menu')}
 function openForm(){modal.classList.add('open');document.body.style.overflow='hidden'}
 function closeForm(){modal.classList.remove('open');document.body.style.overflow=''}
 function next(n){if(n===2&&(!document.getElementById('name').value.trim()||!document.getElementById('phone').value.trim())){document.getElementById('err1').style.display='block';return}document.getElementById('err1').style.display='none';document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));document.getElementById('step'+n).classList.add('active');document.querySelectorAll('.progress span').forEach((p,i)=>p.classList.toggle('active',i<n))}
@@ -125,7 +126,7 @@ if(heroTitle){
  }),{threshold:.28});
  titleObserver.observe(heroTitle);
 }
-document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('mobile-open')));
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.links').classList.remove('mobile-open');const button=document.querySelector('.menu');button.classList.remove('is-open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Open menu')}));
 const hero=document.getElementById('hero'),giant=document.getElementById('giant');
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');const x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;giant.style.transform='translate(calc(-50% + '+(x*15)+'px),calc(-50% + '+(y*10)+'px))'});
 hero.addEventListener('pointerleave',()=>{giant.style.transform='translate(-50%,-50%)'});
@@ -381,3 +382,33 @@ button.tap-feedback,.btn.tap-feedback,.nav-cta.tap-feedback,.back.tap-feedback,.
 </style>
 
 </body></html>
+<style>
+/* Final premium navigation treatment */
+header{background:linear-gradient(180deg,#0b0b0bf2,#080808e8);border-bottom-color:#ffffff1c;box-shadow:0 8px 30px #0005}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#9f2c25 22%,#f04438 50%,#9f2c25 78%,transparent);opacity:.55;pointer-events:none}
+.nav{position:relative}
+.links a{font-size:10px!important;letter-spacing:2.1px!important;color:#aaa6a1!important}
+.links a:after{height:2px!important;bottom:2px!important}
+.links a:hover{color:#fff!important;text-shadow:0 0 16px #f02b1d40}
+.menu{display:none;position:relative;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:48px;height:46px;padding:0!important;border-radius:3px!important;background:linear-gradient(145deg,#211a19,#0a0a0a)!important;border:1px solid #76504b!important;box-shadow:inset 0 1px 0 #ffffff20,inset 0 -1px 0 #000,0 6px 18px #0008!important}
+.menu span{display:block;width:19px;height:1.5px;background:linear-gradient(90deg,#fff,#e8a19b);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .3s,opacity .25s;transform-origin:center}
+.menu span:nth-child(2){width:13px;margin-left:6px}
+.menu:hover{border-color:#ef5146!important;box-shadow:inset 0 1px 0 #ffffff28,0 0 0 1px #e3261b20,0 8px 22px #e3261b20!important}
+.menu:hover span:nth-child(2){width:19px;margin-left:0}
+.menu.is-open span:first-child{transform:translateY(6.5px) rotate(45deg)}
+.menu.is-open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu.is-open span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+@media(max-width:850px){
+ .menu{display:flex!important}
+ .links.mobile-open{top:66px!important;left:0!important;right:0!important;padding:0 23px 15px!important;background:linear-gradient(155deg,#171312 0%,#0b0b0b 55%,#080808 100%)!important;border:1px solid #55332f!important;border-top:2px solid #d93429!important;box-shadow:0 24px 45px #000d,0 5px 24px #e3261b0c!important;gap:0!important;counter-reset:menuitem;animation:nav-panel-in .38s cubic-bezier(.16,1,.3,1) both}
+ .links.mobile-open:before{content:"MENU  /  NAVIGATION";display:block;width:100%;padding:19px 0 13px;color:#d65349;font:700 9px var(--sans);letter-spacing:3px;border-bottom:1px solid #ffffff18}
+ .links.mobile-open a{position:relative;display:flex;align-items:center;width:100%;min-height:59px;padding:0 28px 0 35px!important;border-bottom:1px solid #ffffff12!important;color:#e7e1dc!important;font-size:11px!important;font-weight:700!important;letter-spacing:2.5px!important;transition:color .25s,padding .25s!important}
+ .links.mobile-open a:before{counter-increment:menuitem;content:"0" counter(menuitem);position:absolute;left:0;color:#a34a42;font:600 11px var(--display);letter-spacing:1px}
+ .links.mobile-open a:after{content:"↗";position:absolute;left:auto;right:2px;bottom:auto;top:50%;transform:translateY(-50%);width:auto;height:auto;background:none;box-shadow:none;color:#a64a42;font-size:14px;opacity:.8;transition:transform .25s,color .25s}
+ .links.mobile-open a:hover{color:#fff!important;padding-left:40px!important}
+ .links.mobile-open a:hover:after{right:0;transform:translateY(-50%) translate(2px,-2px);color:#ff6257}
+ .links.mobile-open a:last-child{border-bottom:0!important}
+}
+@keyframes nav-panel-in{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.menu span,.links.mobile-open{animation:none!important;transition:none!important}}
+</style>
