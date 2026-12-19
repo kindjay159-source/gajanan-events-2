@@ -1,4 +1,4 @@
-name: Website load test
+name: Full website load test
 
 on:
   workflow_dispatch:
@@ -10,17 +10,21 @@ permissions:
   contents: read
 
 jobs:
-  load-test:
+  asset-load-test:
+    name: 100-user page and asset load
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Set up k6
         uses: grafana/setup-k6-action@v1
-      - name: Run controlled load test
+      - name: Run 100-user full asset load test
         run: |
           cat > loadtest.js <<'EOF'
           import http from 'k6/http';
           import { check, sleep } from 'k6';
+
+          const BASE = 'https://kindjay159-source.github.io/gajanan-events-2/';
+          let assets = [];
 
           export const options = {
             stages: [
@@ -37,15 +41,125 @@ jobs:
             },
           };
 
-          export default function () {
-            const response = http.get('https://kindjay159-source.github.io/gajanan-events-2/', {
-              tags: { page: 'home' },
-            });
-            check(response, {
+          export function setup() {
+            const page = http.get(BASE);
+            if (page.status !== 200) throw new Error('Homepage setup request failed: ' + page.status);
+            const found = new Set();
+            const re = /(?:src|href)\\s*=\\s*["']([^"'#]+)["']/gi;
+            let match;
+            while ((match = re.exec(page.body)) !== null) {
+              try {
+                const url = new URL(match[1], BASE);
+                if (url.origin === 'https://kindjay159-source.github.io' &&
+                    /\\.(?:css|js|mjs|svg|png|jpe?g|webp|gif|avif|woff2?|ttf|ico)(?:[?#]|$)/i.test(url.href)) {
+                  found.add(url.href);
+                }
+              } catch (_) {}
+            }
+            return { assets: Array.from(found) };
+          }
+
+          export default function (data) {
+            const page = http.get(BASE, { tags: { resource: 'document' } });
+            check(page, {
               'homepage returns HTTP 200': (r) => r.status === 200,
               'homepage returns HTML': (r) => (r.headers['Content-Type'] || '').includes('text/html'),
             });
+
+            for (let i = 0; i < data.assets.length; i += 20) {
+              const batch = data.assets.slice(i, i + 20).map((url) => ({
+                method: 'GET',
+                url,
+                params: { tags: { resource: 'asset' } },
+              }));
+              const responses = http.batch(batch);
+              responses.forEach((r) => check(r, {
+                'site asset returns HTTP 200': (res) => res.status === 200,
+              }));
+            }
             sleep(2);
           }
           EOF
           k6 run loadtest.js
+          echo "ASSET_LOAD_TEST_COMPLETE"
+
+  browser-test:
+    name: Real browser rendering and interaction checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright and Chromium
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run concurrent browser checks
+        run: |
+          cat > browser-test.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          const BASE = 'https://kindjay159-source.github.io/gajanan-events-2/';
+          const CONCURRENCY = 10;
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const results = await Promise.all(Array.from({ length: CONCURRENCY }, async (_, index) => {
+              const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+              const pageErrors = [];
+              const failedRequests = [];
+              page.on('pageerror', error => pageErrors.push(error.message));
+              page.on('requestfailed', request => failedRequests.push(request.url() + ' ' + request.failure()?.errorText));
+              try {
+                const response = await page.goto(BASE, { waitUntil: 'networkidle', timeout: 60000 });
+                if (!response || response.status() !== 200) throw new Error('Homepage HTTP status: ' + (response && response.status()));
+                const title = await page.title();
+                if (!title || !title.toLowerCase().includes('gajanan')) throw new Error('Unexpected/missing page title: ' + title);
+
+                // Scroll through the complete page to trigger lazy-loaded images and scroll animations.
+                const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+                for (let y = 0; y < pageHeight; y += 650) {
+                  await page.evaluate(y => window.scrollTo(0, y), y);
+                  await page.waitForTimeout(120);
+                }
+                await page.evaluate(() => window.scrollTo(0, 0));
+                await page.waitForTimeout(500);
+
+                const assets = await page.evaluate(() => ({
+                  images: [...document.images].map(img => ({ src: img.currentSrc || img.src, loaded: img.complete && img.naturalWidth > 0 })),
+                  stylesheets: [...document.styleSheets].map(s => s.href).filter(Boolean),
+                  scripts: [...document.scripts].map(s => s.src).filter(Boolean),
+                  bodyVisible: document.body.innerText.trim().length > 0
+                }));
+                const brokenImages = assets.images.filter(img => !img.loaded);
+                if (!assets.bodyVisible) throw new Error('Page body is empty');
+                if (brokenImages.length) throw new Error('Broken images: ' + brokenImages.map(x => x.src).join(', '));
+                if (pageErrors.length) throw new Error('Browser JS errors: ' + pageErrors.join(' | '));
+                if (failedRequests.length) throw new Error('Failed network requests: ' + failedRequests.join(' | '));
+
+                await page.screenshot({ path: 'browser-check-' + index + '.png', fullPage: true });
+                console.log(JSON.stringify({ browser: index + 1, status: 'PASS', title, images: assets.images.length, stylesheets: assets.stylesheets.length, scripts: assets.scripts.length, pageHeight }));
+                return { pass: true };
+              } catch (error) {
+                console.error(JSON.stringify({ browser: index + 1, status: 'FAIL', error: error.message, pageErrors, failedRequests }));
+                return { pass: false };
+              } finally {
+                await page.close();
+              }
+            }));
+            await browser.close();
+            const passed = results.filter(r => r.pass).length;
+            console.log('BROWSER_TEST_SUMMARY ' + passed + '/' + CONCURRENCY + ' passed');
+            if (passed !== CONCURRENCY) process.exit(1);
+          })().catch(error => { console.error(error); process.exit(1); });
+          EOF
+          node browser-test.cjs
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gajanan-events-browser-test
+          path: browser-check-*.png
+          if-no-files-found: ignore
