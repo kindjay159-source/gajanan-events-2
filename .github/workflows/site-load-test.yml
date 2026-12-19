@@ -25,8 +25,10 @@ jobs:
           export const options = {
             stages: [
               { duration: '15s', target: 10 },
-              { duration: '20s', target: 25 },
-              { duration: '20s', target: 50 },
+              { duration: '15s', target: 25 },
+              { duration: '15s', target: 50 },
+              { duration: '15s', target: 75 },
+              { duration: '20s', target: 100 },
               { duration: '10s', target: 0 },
             ],
             thresholds: {
