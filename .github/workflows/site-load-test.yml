@@ -1,0 +1,49 @@
+name: Website load test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/site-load-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  load-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Set up k6
+        uses: grafana/setup-k6-action@v1
+      - name: Run controlled load test
+        run: |
+          cat > loadtest.js <<'EOF'
+          import http from 'k6/http';
+          import { check, sleep } from 'k6';
+
+          export const options = {
+            stages: [
+              { duration: '15s', target: 10 },
+              { duration: '20s', target: 25 },
+              { duration: '20s', target: 50 },
+              { duration: '10s', target: 0 },
+            ],
+            thresholds: {
+              http_req_failed: ['rate<0.02'],
+              http_req_duration: ['p(95)<3000'],
+            },
+          };
+
+          export default function () {
+            const response = http.get('https://kindjay159-source.github.io/gajanan-events-2/', {
+              tags: { page: 'home' },
+            });
+            check(response, {
+              'homepage returns HTTP 200': (r) => r.status === 200,
+              'homepage returns HTML': (r) => (r.headers['Content-Type'] || '').includes('text/html'),
+            });
+            sleep(2);
+          }
+          EOF
+          k6 run loadtest.js
