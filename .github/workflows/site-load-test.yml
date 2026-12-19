@@ -84,9 +84,9 @@ jobs:
           echo "ASSET_LOAD_TEST_COMPLETE"
 
   browser-test:
-    name: Real browser rendering and interaction checks
+    name: 100 concurrent real browser sessions
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -97,12 +97,12 @@ jobs:
           npm init -y
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - name: Run concurrent browser checks
+      - name: Run 100 simultaneous Chromium sessions
         run: |
           cat > browser-test.cjs <<'EOF'
           const { chromium } = require('playwright');
           const BASE = 'https://kindjay159-source.github.io/gajanan-events-2/';
-          const CONCURRENCY = 10;
+          const CONCURRENCY = 100;
 
           (async () => {
             const browser = await chromium.launch({ headless: true });
@@ -139,7 +139,7 @@ jobs:
                 if (pageErrors.length) throw new Error('Browser JS errors: ' + pageErrors.join(' | '));
                 if (failedRequests.length) throw new Error('Failed network requests: ' + failedRequests.join(' | '));
 
-                await page.screenshot({ path: 'browser-check-' + index + '.png', fullPage: true });
+                if (index < 5) await page.screenshot({ path: 'browser-check-' + index + '.png', fullPage: true });
                 console.log(JSON.stringify({ browser: index + 1, status: 'PASS', title, images: assets.images.length, stylesheets: assets.stylesheets.length, scripts: assets.scripts.length, pageHeight }));
                 return { pass: true };
               } catch (error) {
